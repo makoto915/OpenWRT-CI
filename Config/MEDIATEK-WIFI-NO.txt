@@ -1,19 +1,46 @@
-#设备平台
+# 设备平台
 CONFIG_TARGET_mediatek=y
 CONFIG_TARGET_mediatek_filogic=y
-#设备列表
-CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_supergateway_s20l=y
-CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_supergateway_s20m=y
+
+# 设备列表（仅保留 S20P，加快云编译）
 CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_supergateway_s20p=y
-CONFIG_TARGET_DEVICE_mediatek_filogic_DEVICE_zyxel_ex5700-telenor=y
-#WIFI驱动
-CONFIG_TARGET_DEVICE_PACKAGES_mediatek_filogic_DEVICE_supergateway_s20l="-kmod-mt76 -kmod-mt76-connac -kmod-mt76-core -kmod-mt7915e -kmod-mt7915-firmware -kmod-mt7916-firmware -kmod-mt7986-firmware -mt7986-wo-firmware"
-CONFIG_TARGET_DEVICE_PACKAGES_mediatek_filogic_DEVICE_supergateway_s20m="-kmod-mt76 -kmod-mt76-connac -kmod-mt76-core -kmod-mt7915e -kmod-mt7915-firmware -kmod-mt7916-firmware -kmod-mt7986-firmware -mt7986-wo-firmware"
+
+# 去除 Wi-Fi 驱动（纯有线主路由，避免干扰 TL-R5005PE-AC 面板 AP）
 CONFIG_TARGET_DEVICE_PACKAGES_mediatek_filogic_DEVICE_supergateway_s20p="-kmod-mt76 -kmod-mt76-connac -kmod-mt76-core -kmod-mt7915e -kmod-mt7915-firmware -kmod-mt7916-firmware -kmod-mt7986-firmware -mt7986-wo-firmware"
-CONFIG_TARGET_DEVICE_PACKAGES_mediatek_filogic_DEVICE_zyxel_ex5700-telenor="-kmod-mt76 -kmod-mt76-connac -kmod-mt76-core -kmod-mt7915e -kmod-mt7915-firmware -kmod-mt7916-firmware -kmod-mt7986-firmware -mt7986-wo-firmware"
-#内核调整
+
+# 内核调整（保留原有）
 CONFIG_PACKAGE_kmod-cryptodev=y
 CONFIG_PACKAGE_kmod-tls=y
 CONFIG_PACKAGE_kmod-oaf=y
-#插件调整
+
+# 插件调整
 CONFIG_PACKAGE_luci-app-axonhub=y
+CONFIG_PACKAGE_luci-theme-vantage=y
+
+# 代理（选 Nikki，关闭默认 HomeProxy 防止端口冲突；如想保留备用就删掉下面带 # 的行）
+CONFIG_PACKAGE_luci-app-nikki=y
+# CONFIG_PACKAGE_luci-app-homeproxy=n
+
+# 磁盘管理、UPnP、网络唤醒、NAT打洞（默认已内置，显式保留）
+CONFIG_PACKAGE_luci-app-diskmanager=y
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_luci-app-wolultra=y
+CONFIG_PACKAGE_luci-app-natmapt=y
+
+# 异地组网与 DDNS
+CONFIG_PACKAGE_luci-app-easytier=y
+CONFIG_PACKAGE_tailscale=y
+CONFIG_PACKAGE_luci-app-ddns-go=y
+
+# 去广告
+CONFIG_PACKAGE_adguardhome=y
+
+# 轻 NAS 与下载
+CONFIG_PACKAGE_luci-app-samba4=y
+CONFIG_PACKAGE_luci-app-openlist2=y
+CONFIG_PACKAGE_luci-app-quickfile=y
+CONFIG_PACKAGE_luci-app-qbittorrent=y
+
+# 测速与流量监控
+CONFIG_PACKAGE_luci-app-netspeedtest=y
+CONFIG_PACKAGE_luci-app-netmonitor=y
