@@ -42,5 +42,5 @@ CONFIG_PACKAGE_luci-app-quickfile=y
 CONFIG_PACKAGE_luci-app-qbittorrent=y
 
 # 测速与流量监控
-CONFIG_PACKAGE_luci-app-netspeedtest=y
+CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_luci-app-netmonitor=y
