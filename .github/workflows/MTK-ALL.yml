@@ -6,11 +6,11 @@ name: MTK-ALL
 
 #CI计划
 on:
-  #自动编译：当Auto-Clean运行完成后
-  workflow_run:
-    workflows: ["Auto-Clean"]
-    types:
-      - completed
+  #自动编译：已注释，仅保留手动触发，防止后台自动重编
+  #workflow_run:
+  #  workflows: ["Auto-Clean"]
+  #  types:
+  #    - completed
   #手动编译
   workflow_dispatch:
     inputs:
@@ -35,7 +35,7 @@ jobs:
       fail-fast: false
       #max-parallel: 3
       matrix:
-        CONFIG: [MEDIATEK-WIFI-YES, MEDIATEK-WIFI-NO]
+        CONFIG: [MEDIATEK-WIFI-NO]
         SOURCE: [VIKINGYFY/immortalwrt]
         BRANCH: [owrt]
 
